@@ -1,0 +1,258 @@
+﻿   1: <?php include 'header.php'; ?>
+   2: 
+   3: <!-- Hero Section -->
+   4: <!-- Hero Slider -->
+   5: <div class="container mt-4">
+   6:   <div class="row">
+   7:     <div class="col-lg-10 mx-auto position-relative">
+   8:       <section id="heroCarousel" class="carousel slide carousel-fade hero-slider rounded-4 shadow-lg" data-bs-ride="carousel">
+   9:         <!-- ... indicators ... -->
+  10:         <div class="carousel-indicators">
+  11:           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+  12:           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+  13:           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  14:           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+  15:           <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4"></button>
+  16:         </div>
+  17:         <div class="carousel-inner">
+  18:           <!-- ... slides as before ... -->
+  19:           <div class="carousel-item active">
+  20:             <div class="slide-image-wrapper">
+  21:                <img src="uploads/banner1.png" class="d-block w-100" alt="Premium Fashion 1">
+  22:             </div>
+  23:             <div class="slide-content-bottom px-4 py-3">
+  24:                 <h2 class="animate-item">Premium Collection</h2>
+  25:                 <p class="animate-item delay-1 mb-2">Sophisticated styles for the modern you</p>
+  26:                 <div class="animate-item delay-2">
+  27:                   <a href="#products" class="btn btn-luxe-glow btn-sm px-4">
+  28:                     <i class="fa fa-shopping-bag me-2"></i>Shop Now
+  29:                   </a>
+  30:                 </div>
+  31:             </div>
+  32:           </div>
+  33:           <div class="carousel-item">
+  34:             <div class="slide-image-wrapper">
+  35:                <img src="uploads/banner2.png" class="d-block w-100" alt="Exclusive Trends 2">
+  36:             </div>
+  37:             <div class="slide-content-bottom px-4 py-3">
+  38:                 <h2 class="animate-item">Exclusive Trends</h2>
+  39:                 <p class="animate-item delay-1 mb-2">Elegant designs for every occasion</p>
+  40:                 <div class="animate-item delay-2">
+  41:                   <a href="#products" class="btn btn-luxe-glow btn-sm px-4">
+  42:                     <i class="fa fa-shopping-bag me-2"></i>Explore More
+  43:                   </a>
+  44:                 </div>
+  45:             </div>
+  46:           </div>
+  47:           <div class="carousel-item">
+  48:             <div class="slide-image-wrapper">
+  49:                <img src="uploads/banner3.png" class="d-block w-100" alt="New Arrivals 3">
+  50:             </div>
+  51:             <div class="slide-content-bottom px-4 py-3">
+  52:                 <h2 class="animate-item">New Arrivals</h2>
+  53:                 <p class="animate-item delay-1 mb-2">Discover the latest in premium fashion</p>
+  54:                 <div class="animate-item delay-2">
+  55:                   <a href="#products" class="btn btn-luxe-glow btn-sm px-4">
+  56:                     <i class="fa fa-shopping-bag me-2"></i>View Collection
+  57:                   </a>
+  58:                 </div>
+  59:             </div>
+  60:           </div>
+  61:           <div class="carousel-item">
+  62:             <div class="slide-image-wrapper">
+  63:                <img src="uploads/banner4.png" class="d-block w-100" alt="Luxury Selection 4">
+  64:             </div>
+  65:             <div class="slide-content-bottom px-4 py-3">
+  66:                 <h2 class="animate-item">Luxury Selection</h2>
+  67:                 <p class="animate-item delay-1 mb-2">The perfect finishing touch to your look</p>
+  68:                 <div class="animate-item delay-2">
+  69:                   <a href="#products" class="btn btn-luxe-glow btn-sm px-4">
+  70:                     <i class="fa fa-shopping-bag me-2"></i>Shop Now
+  71:                   </a>
+  72:                 </div>
+  73:             </div>
+  74:           </div>
+  75:           <div class="carousel-item">
+  76:             <div class="slide-image-wrapper">
+  77:                <img src="uploads/banner5.png" class="d-block w-100" alt="Seasonal Deals 5">
+  78:             </div>
+  79:             <div class="slide-content-bottom px-4 py-3">
+  80:                 <h2 class="animate-item">Seasonal Deals</h2>
+  81:                 <p class="animate-item delay-1 mb-2">Unmissable offers on premium styles</p>
+  82:                 <div class="animate-item delay-2">
+  83:                   <a href="#products" class="btn btn-luxe-glow btn-sm px-4">
+  84:                     <i class="fa fa-shopping-bag me-2"></i>Grab Deals
+  85:                   </a>
+  86:                 </div>
+  87:             </div>
+  88:           </div>
+  89:         </div>
+  90:         <!-- Controls moved slightly or styled to sit out -->
+  91:         <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+  92:           <span class="carousel-control-prev-icon"></span>
+  93:         </button>
+  94:         <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+  95:           <span class="carousel-control-next-icon"></span>
+  96:         </button>
+  97:       </section>
+  98:     </div>
+  99:   </div>
+ 100: </div>
+ 101: <div class="container my-5">
+ 102:   <div class="row align-items-center ai-section rounded-4 bg-white shadow-lg p-4">
+ 103:     <div class="col-lg-7">
+ 104:       <h2 class="fw-bold">Meet the NN Mart AI Shopping Assistant</h2>
+ 105:       <p class="text-muted mb-4">Get instant style suggestions, product recommendations, and checkout support from our in-store assistant. Perfect for busy shoppers who want premium fashion fast.</p>
+ 106:       <ul class="list-unstyled mb-4">
+ 107:         <li class="mb-2"><i class="fa fa-check-circle text-gold-accent me-2"></i>Discover curated premium products</li>
+ 108:         <li class="mb-2"><i class="fa fa-check-circle text-gold-accent me-2"></i>Get styling tips for every occasion</li>
+ 109:         <li class="mb-2"><i class="fa fa-check-circle text-gold-accent me-2"></i>Ask about sizes, availability, and trends</li>
+ 110:       </ul>
+ 111:       <a href="chatbot.php" class="btn btn-gold-solid btn-lg px-5">Chat with AI</a>
+ 112:     </div>
+ 113:     <div class="col-lg-5 mt-4 mt-lg-0 text-center">
+ 114:       <div class="ai-image-card rounded-4 shadow-lg overflow-hidden">
+ 115:         <img src="uploads/no_image.png" class="img-fluid" alt="AI Assistant" />
+ 116:       </div>
+ 117:     </div>
+ 118:   </div>
+ 119: </div>
+ 120: <div class="container my-5 pt-4" id="products">
+ 121:   <div class="section-header-xl text-center mb-5">
+ 122:     <div class="premium-badge-sm mx-auto mb-3">CURATED COLLECTION</div>
+ 123:     <h2 class="display-5 fw-bold mb-3 text-premium">Featured <span class="text-gold-accent">Products</span></h2>
+ 124:     <div class="gold-divider-center"></div>
+ 125:     <p class="lead text-muted mt-3">Discover our handpicked selection of premium styles and luxury essentials</p>
+ 126:   </div>
+ 127: 
+ 128:   <div class="row g-4">
+ 129:     <?php
+ 130: // Load products from DB if available, otherwise fallback to JSON data
+ 131: if ($conn instanceof mysqli) {
+ 132:   $stmt = @mysqli_prepare($conn, "
+ 133:       SELECT p.*,
+ 134:       (SELECT image_name FROM product_images 
+ 135:        WHERE product_id = p.id LIMIT 1) AS img
+ 136:       FROM products p
+ 137:       WHERE p.is_active = 1
+ 138:       ORDER BY p.id DESC
+ 139:       LIMIT 12
+ 140:     ");
+ 141:   if ($stmt) {
+ 142:     mysqli_stmt_execute($stmt);
+ 143:     $products = mysqli_stmt_get_result($stmt);
+ 144:   } else {
+ 145:     $products = null;
+ 146:   }
+ 147: } else {
+ 148:   $json = @file_get_contents(__DIR__ . '/data/products.json');
+ 149:   $products_list = $json ? json_decode($json, true) : [];
+ 150: }
+ 151: 
+ 152: if (($products === null) || ($products instanceof mysqli_result && mysqli_num_rows($products) == 0) || (!isset($products) && empty($products_list))) {
+ 153:   echo "<div class='col-12'><div class='empty-state'>
+ 154:                 <i class='fa fa-box-open'></i>
+ 155:                 <h5>No products found</h5>
+ 156:                 <p>Check back soon for new arrivals!</p>
+ 157:                 <a href='search.php' class='btn btn-luxe-glow mt-3'>Explore All Products</a>
+ 158:               </div></div>";
+ 159: }
+ 160: else {
+ 161:   if (isset($products_list)) {
+ 162:     // Render from JSON list
+ 163:     foreach ($products_list as $p) {
+ 164:       ?>
+ 165:     <div class="col-md-3 col-sm-6">
+ 166:       <div class="product-card">
+ 167:         <a href="product.php?id=<?= $p['id']; ?>">
+ 168:           <div class="img-container">
+ 169:             <img src="<?= htmlspecialchars($p['image'] ?: 'uploads/no_image.png'); ?>" 
+ 170:                  alt="<?= htmlspecialchars($p['name']); ?>">
+ 171:           </div>
+ 172:         </a>
+ 173: 
+ 174:         <div class="card-body-custom">
+ 175:           <h6 class="mb-1">
+ 176:             <a href="product.php?id=<?= $p['id']; ?>" class="text-dark text-decoration-none">
+ 177:               <?= htmlspecialchars($p['name']); ?>
+ 178:             </a>
+ 179:           </h6>
+ 180:           <p class="price mb-2">Γé╣<?= number_format((float)$p['price'], 2); ?></p>
+ 181: 
+ 182:           <div class="action-buttons d-grid gap-2">
+ 183:             <a href="product.php?id=<?= $p['id']; ?>"
+ 184:                class="btn btn-outline-premium btn-sm">
+ 185:               <i class="fa fa-eye"></i> View Product
+ 186:             </a>
+ 187:             <a href="login.php"
+ 188:                class="btn btn-outline-secondary btn-sm">
+ 189:               <i class="fa fa-heart"></i> Login for Wishlist
+ 190:             </a>
+ 191:           </div>
+ 192:         </div>
+ 193:       </div>
+ 194:     </div>
+ 195:     <?php
+ 196:     }
+ 197:   } else {
+ 198:     while ($p = mysqli_fetch_assoc($products)) {
+ 199: ?>
+ 200:     <div class="col-md-3 col-sm-6">
+ 201:       <div class="product-card">
+ 202:         <a href="product.php?id=<?= $p['id']; ?>">
+ 203:           <div class="img-container">
+ 204:             <img src="<?= $p['img'] ? 'uploads/' . htmlspecialchars($p['img']) : 'uploads/no_image.png'; ?>" 
+ 205:                  alt="<?= htmlspecialchars($p['product_name']); ?>">
+ 206:           </div>
+ 207:         </a>
+ 208: 
+ 209:         <div class="card-body-custom">
+ 210:           <h6 class="mb-1">
+ 211:             <a href="product.php?id=<?= $p['id']; ?>" class="text-dark text-decoration-none">
+ 212:               <?= htmlspecialchars($p['product_name']); ?>
+ 213:             </a>
+ 214:           </h6>
+ 215:           <p class="price mb-2">Γé╣<?= number_format($p['price'], 2); ?></p>
+ 216: 
+ 217:           <div class="action-buttons d-grid gap-2">
+ 218:             <a href="product.php?id=<?= $p['id']; ?>"
+ 219:                class="btn btn-outline-premium btn-sm">
+ 220:               <i class="fa fa-eye"></i> View Product
+ 221:             </a>
+ 222: 
+ 223:             <?php if (isset($_SESSION['user_id'])) { ?>
+ 224:               <a href="wishlist_add.php?id=<?= $p['id']; ?>"
+ 225:                  class="btn btn-outline-secondary btn-sm">
+ 226:                 <i class="fa fa-heart"></i> Add to Wishlist
+ 227:               </a>
+ 228:             <?php
+ 229:     }
+ 230:     else { ?>
+ 231:               <a href="login.php"
+ 232:                  class="btn btn-outline-secondary btn-sm">
+ 233:                 <i class="fa fa-heart"></i> Login for Wishlist
+ 234:               </a>
+ 235:             <?php
+ 236:     }?>
+ 237:           </div>
+ 238:         </div>
+ 239:       </div>
+ 240:     </div>
+ 241:     <?php
+ 242:   }
+ 243: }
+ 244: ?>
+ 245:   </div>
+ 246: 
+ 247:   <?php if ((isset($products) && $products instanceof mysqli_result && mysqli_num_rows($products) > 0) || (isset($products_list) && count($products_list) > 0)) { ?>
+ 248:   <div class="text-center mt-5">
+ 249:     <a href="search.php" class="btn btn-luxe-glow btn-lg px-5">
+ 250:       View All Products <i class="fa fa-arrow-right ms-2"></i>
+ 251:     </a>
+ 252:   </div>
+ 253:   <?php
+ 254: }
+ 255: ?>
+ 256: </div>
+ 257: 
+ 258: <?php include 'footer.php'; ?>

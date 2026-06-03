@@ -1,0 +1,510 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NN Mart - Premium Edition</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1780120408">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg premium-navbar sticky-top" id="mainNavbar">
+  <div class="container">
+
+    <a class="navbar-brand" href="index.php" style="display: flex; flex-direction: column;">
+      <div><span class="logo-gold">NN</span><span class="logo-white">Mart</span></div>
+      <small style="font-size: 0.6rem; color: #c5a059; letter-spacing: 2px; text-transform: uppercase; margin-top: -8px;">Premium Edition</small>
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <i class="fa fa-bars text-white"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+
+      <!-- Search Bar -->
+      <form method="GET" action="search.php" class="d-flex mx-auto search-wrapper">
+        <div class="input-group premium-search">
+          <input type="text" name="q" class="form-control" placeholder="Search premium fashion..." 
+                 value="" required>
+          <button type="submit" class="btn btn-gold">
+            <i class="fa fa-search"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Categories -->
+      <ul class="navbar-nav ms-auto align-items-center">
+        
+        <li class="nav-item mx-2">
+          <a class="nav-link icon-link" href="wishlist.php">
+            <i class="fa fa-heart"></i>
+                      </a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link icon-link" href="cart.php">
+            <i class="fa fa-shopping-cart"></i>
+                      </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link gold-hover" href="chatbot.php">Chat AI</a>
+        </li>
+                  <li class="nav-item ms-3">
+            <a class="btn btn-gold-solid px-4" href="login.php">LOGIN</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+window.addEventListener("scroll", function() {
+    const navbar = document.getElementById("mainNavbar");
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+</script>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="chat-panel">
+        <div class="chat-panel-header d-flex align-items-center justify-content-between">
+          <div>
+            <h3 class="mb-1">NN Mart AI Shop Assistant</h3>
+            <p class="mb-0 text-muted">Ask questions about products, sizes, outfits, and shopping support.</p>
+          </div>
+          <div class="text-end">
+            <span class="badge badge-gold">Fast Answers</span>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-panel-body"></div>
+
+        <div class="chat-input-area">
+          <form id="chatForm" class="row g-2 align-items-center">
+            <div class="col">
+              <input id="userMessage" type="text" class="form-control" placeholder="Type your question here..." required autocomplete="off">
+            </div>
+            <div class="col-auto">
+              <button type="submit" class="btn btn-gold-solid">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const aiResponses = [
+  {
+    trigger: ['hello', 'hi', 'hey'],
+    response: 'Hello! I am your NN Mart AI assistant. Ask me about styles, products, sizes, or how to place your order.'
+  },
+  {
+    trigger: ['recommend', 'suggest', 'what should i buy', 'what to buy'],
+    response: 'Browse our featured collection for the season. If you tell me your occasion, I can recommend formal or casual looks.'
+  },
+  {
+    trigger: ['size', 'fit', 'sizing'],
+    response: 'Our premium products typically fit true to size. If you prefer a relaxed look, choose one size up for extra comfort.'
+  },
+  {
+    trigger: ['shipping', 'delivery', 'order'],
+    response: 'Shipping is fast and safe. Orders are processed within 24 hours, and tracking is provided once the package is dispatched.'
+  },
+  {
+    trigger: ['return', 'refund', 'exchange'],
+    response: 'We offer easy returns within 7 days of delivery. Please contact support via email or our website after login for help.'
+  },
+  {
+    trigger: ['premium', 'luxury', 'exclusive', 'boutique'],
+    response: `Explore our Premium Collection — crafted with luxe fabrics and timeless silhouettes. Here are a few highlights:<br>
+      <div class="image-grid">
+        <img src="uploads/banner1.png" alt="Premium blazer" />
+        <img src="uploads/banner2.png" alt="Evening gown" />
+      </div>
+      <div style="margin-top:8px;font-weight:700;">Tip:</div> For a tailored look, pick your regular size and add tailoring for a perfect finish.`
+  },
+  {
+    trigger: ['outfit', 'look', 'style'],
+    response: `Looking for an outfit idea? Try this premium combo:<br>
+      <div class="image-grid">
+        <img src="uploads/product_1_1771954341.jpg" alt="Coordinated outfit" />
+        <img src="uploads/product_5_1772736025.jpg" alt="Accessories" />
+      </div>
+      <div style="margin-top:8px;">Ask me for "formal", "casual", or "party" looks for more tailored suggestions.`
+  },
+  {
+    trigger: ['kids', 'child', 'boy', 'girl'],
+    response: `We have a curated kids section. Here are some quick picks:` +
+      `<div class="image-grid"><img src="uploads/sample_boy.png" alt="Kids boy" /><img src="uploads/sample_girl.png" alt="Kids girl" /></div>`
+  },
+  {
+    trigger: ['sale', 'discount', 'offer', 'deal'],
+    response: 'Check our offers page for seasonal discounts. Premium items sometimes have limited-time price drops — sign up to the newsletter to get early access.'
+  }
+];
+
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const userMessage = document.getElementById('userMessage');
+
+function addMessage(content, type) {
+  const bubble = document.createElement('div');
+  bubble.classList.add('chat-bubble', type);
+  bubble.innerHTML = content;
+  chatMessages.appendChild(bubble);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getResponse(text) {
+  const message = text.toLowerCase();
+  for (const item of aiResponses) {
+    if (item.trigger.some(keyword => message.includes(keyword))) {
+      return item.response;
+    }
+  }
+  // If user asks about categories, try to be helpful with suggestions
+  if (message.includes('men') || message.includes('women') || message.includes('accessories')) {
+    return 'I can show popular picks for that category — say "show me men" or "show me women" to see images and suggestions.';
+  }
+  return 'Great question! I recommend browsing our featured products or asking for a specific category like "men", "women", "kids", or "accessories".';
+}
+
+chatForm.addEventListener('submit', function(event) {
+  event.preventDefault();
+  const text = userMessage.value.trim();
+  if (!text) return;
+  // escape user text to avoid accidental HTML injection
+  const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  addMessage(safeText, 'user');
+  userMessage.value = '';
+  const message = text.toLowerCase();
+
+  // If user requests to "show" or "show me" categories, fetch server images
+  if (message.includes('show me') || message.includes('show') || message.includes('men') || message.includes('women') || message.includes('kids') || message.includes('premium')) {
+    // show loading bubble with spinner
+    const loadingId = 'loading-' + Date.now();
+    addMessage('<div id="' + loadingId + '"><div class="loader" aria-hidden="true"></div></div>', 'bot');
+    const category = (message.includes('kids') ? 'kids' : (message.includes('premium') ? 'premium' : ''));
+    fetch('api_chatbot_products.php?category=' + encodeURIComponent(category))
+      .then(resp => resp.json())
+      .then(data => {
+        const images = (data && data.images) ? data.images : [];
+        const html = images.length ? ('<div class="image-grid">' + images.map(src => '<img src="' + src + '"/>').join('') + '</div>') : 'No suggestions found.';
+        // replace loading bubble with images
+        const el = document.getElementById(loadingId);
+        if (el) el.parentElement.innerHTML = html;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      })
+      .catch(err => {
+        const el = document.getElementById(loadingId);
+        if (el) el.parentElement.innerHTML = 'Sorry, something went wrong while fetching suggestions.';
+      });
+    return;
+  }
+
+  setTimeout(() => {
+    addMessage(getResponse(text), 'bot');
+  }, 300);
+});
+
+// Friendly welcome message
+addMessage('Welcome to NN Mart AI. Ask me anything about our premium collection or products.', 'bot');
+</script>
+
+<style>
+  /* Premium Footer Styles */
+  footer.premium-footer {
+    background: #0f172a; /* Premium Navy */
+    color: #f8fafc;
+    border-top: 2px solid rgba(197, 160, 89, 0.3);
+  }
+
+  footer.premium-footer .text-muted {
+    color: #94a3b8 !important;
+  }
+
+  footer.premium-footer h5, footer.premium-footer h6 {
+    color: #f1d390; /* Gold */
+    letter-spacing: 0.5px;
+  }
+
+  footer.premium-footer a.text-muted {
+    color: #94a3b8 !important;
+    transition: all 0.3s ease;
+  }
+
+  footer.premium-footer a.text-muted:hover {
+    color: #f1d390 !important;
+    padding-left: 5px;
+  }
+
+  footer.premium-footer .social-icon {
+    color: #94a3b8;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  footer.premium-footer .social-icon:hover {
+    color: #0f172a;
+    background: var(--premium-gold);
+    border-color: transparent;
+    transform: translateY(-3px);
+  }
+
+  footer.premium-footer hr {
+    border-color: rgba(197, 160, 89, 0.1);
+  }
+</style>
+
+<footer class="premium-footer mt-5">
+  <div class="container py-5">
+    <div class="row">
+
+      <!-- About / Address -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">NN Mart</h5>
+
+        <p class="text-muted mb-2">
+          Your one-stop destination for premium fashion.
+          Shop the latest trends in men's, women's, and kids' clothing.
+        </p>
+
+        <p class="text-muted mb-0">
+          <i class="fa fa-location-dot"></i>
+          Vijaya Nagar, Natham Road,<br>
+          Sanarpatti, Dindigul – 624304,<br>
+          Tamil Nadu
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="index.php" class="text-muted text-decoration-none">Home</a></li>
+          <li><a href="search.php" class="text-muted text-decoration-none">Products</a></li>
+                      <li><a href="login.php" class="text-muted text-decoration-none">Login</a></li>
+            <li><a href="register.php" class="text-muted text-decoration-none">Register</a></li>
+                  </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-bold mb-3">Customer Service</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-muted text-decoration-none">Contact Us</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Shipping Info</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">Returns</a></li>
+          <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-bold mb-3">Connect With Us</h6>
+
+        <div class="d-flex gap-3 mb-3">
+          <a href="#"><i class="fa-brands fa-facebook fs-3 social-icon"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram fs-3 social-icon"></i></a>
+          <a href="https://wa.me/911234567890">
+            <i class="fa-brands fa-whatsapp fs-3 social-icon"></i>
+          </a>
+        </div>
+
+        <p class="text-muted mb-0">
+          <i class="fa fa-envelope"></i> support@nnmart.com<br>
+          <i class="fa fa-phone"></i> +91 1234567890
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Premium WhatsApp Subscribe Section -->
+    <style>
+      .wa-promo-card {
+        background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      .wa-promo-card::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        background: rgba(25, 135, 84, 0.1);
+        border-radius: 50%;
+        filter: blur(40px);
+      }
+      .wa-step {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px;
+        height: 100%;
+        transition: transform 0.3s ease;
+      }
+      .wa-step:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .wa-badge {
+        width: 35px;
+        height: 35px;
+        background: var(--luxe-accent, #0d6efd);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+      .wa-form-input {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        border-radius: 30px;
+        padding-left: 20px;
+      }
+      .wa-form-input:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: #25d366;
+        color: white;
+        box-shadow: none;
+      }
+      .wa-btn-join {
+        background: #25d366;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+      .wa-btn-join:hover {
+        background: #128c7e;
+        color: white;
+        transform: scale(1.05);
+      }
+    </style>
+
+    <div class="row mt-5 border-top pt-5">
+      <div class="col-lg-10 mx-auto">
+        <div class="wa-promo-card">
+          <div class="row align-items-center">
+            <div class="col-md-5 mb-4 mb-md-0">
+              <h3 class="fw-bold mb-3">WhatsApp Fashion Alerts <i class="fab fa-whatsapp text-success"></i></h3>
+              <p class="text-muted mb-0">Never miss a drop! Get instant updates on restocks, new arrivals, and flash sales directly on your phone.</p>
+            </div>
+            <div class="col-md-7">
+              <div class="row g-3">
+                <!-- Step 1 -->
+                <div class="col-sm-6">
+                  <div class="wa-step text-center">
+                    <div class="wa-badge mx-auto">1</div>
+                    <h6 class="fw-bold text-success small text-uppercase">Join Channel</h6>
+                    <a href="https://wa.me/14155238886?text=join%20<your-keyword>" target="_blank" class="wa-btn-join btn-sm text-decoration-none d-inline-block mt-2">
+                       Connect Now
+                    </a>
+                  </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="col-sm-6">
+                  <div class="wa-step text-center">
+                    <div class="wa-badge mx-auto">2</div>
+                    <h6 class="fw-bold text-primary small text-uppercase">Subscribe</h6>
+                    <form id="subscribeForm" class="mt-2">
+                      <div class="input-group">
+                        <input type="tel" name="phone" class="form-control wa-form-input form-control-sm" placeholder="Phone Number" required pattern="[0-9]{10}">
+                        <button type="submit" class="btn btn-success btn-sm px-3" style="border-radius: 0 30px 30px 0;">
+                          <i class="fa fa-paper-plane"></i>
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div id="subscribeMsg" class="mt-3 text-center small"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <script>
+    document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        const msgDiv = document.getElementById('subscribeMsg');
+        const formData = new FormData(form);
+
+        fetch('subscribe_action.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                msgDiv.innerHTML = '<span class="text-success fw-bold">' + data.message + '</span>';
+                form.reset();
+            } else {
+                msgDiv.innerHTML = '<span class="text-danger">' + data.message + '</span>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            msgDiv.innerHTML = '<span class="text-danger">An error occurred. Please try again.</span>';
+        });
+    });
+    </script>
+
+    <div class="text-center">
+      <a href="chatbot.php" class="chat-button">
+        <i class="fa fa-robot me-2"></i> NN Mart AI
+      </a>
+      <p class="mb-0 text-muted mt-3">
+        © 2026 NN Mart. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const chatButton = document.querySelector('.chat-button');
+  if (chatButton) {
+    chatButton.addEventListener('click', function() {
+      window.location.href = 'chatbot.php';
+    });
+  }
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
